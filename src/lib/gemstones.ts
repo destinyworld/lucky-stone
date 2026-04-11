@@ -1,18 +1,77 @@
+import gemAmethyst from "@/assets/gem-amethyst.jpg";
+import gemCitrine from "@/assets/gem-citrine.jpg";
+import gemAquamarine from "@/assets/gem-aquamarine.jpg";
+import gemGarnet from "@/assets/gem-garnet.jpg";
+import gemMoonstone from "@/assets/gem-moonstone.jpg";
+import gemEmerald from "@/assets/gem-emerald.jpg";
+import gemPyrite from "@/assets/gem-pyrite.jpg";
+
 export interface Gemstone {
   name: string;
-  color: string;
+  image: string;
   description: string;
-  keywords: string;
+  keywords: string[];
+  chakra: string;
+  element: string;
 }
 
 export const gemstones: Gemstone[] = [
-  { name: "Cosmic Amethyst", color: "6a0dad", description: "Enhances intuition, offers spiritual protection, and promotes tranquility. Ideal for seekers of wisdom.", keywords: "intuition, spiritual protection, tranquility, wisdom, clarity, third eye" },
-  { name: "Golden Citrine", color: "f0e68c", description: "Attracts abundance, joy, and positive energy. A stone of manifestation and personal will.", keywords: "abundance, joy, positive energy, manifestation, personal will, solar plexus, success" },
-  { name: "Oceanic Aquamarine", color: "7fffd4", description: "Soothes fears, clarifies perception, and encourages truthful communication. Connects to the calming sea.", keywords: "soothing, fearlessness, clear perception, communication, courage, throat chakra" },
-  { name: "Fiery Garnet", color: "990000", description: "A stone of passion, energy, and commitment. Revitalizes feelings and enhances sexuality.", keywords: "passion, energy, commitment, revitalization, love, root chakra, vitality" },
-  { name: "Mystic Moonstone", color: "e0eee0", description: "Embodies new beginnings, intuition, and feminine energy. Connects with the cycles of the moon.", keywords: "new beginnings, intuition, feminine energy, emotional balance, cycles, divine feminine" },
-  { name: "Verdant Emerald", color: "006400", description: "Symbolizes love, rebirth, and wisdom. Promotes harmony and balance in relationships.", keywords: "love, rebirth, wisdom, harmony, balance, heart chakra, compassion, growth" },
-  { name: "Solar Pyrite", color: "b8860b", description: "A powerful protection stone, shielding from negativity and promoting confidence. Attracts wealth.", keywords: "protection, confidence, wealth attraction, shielding negativity, willpower, manifestation" },
+  {
+    name: "Cosmic Amethyst",
+    image: gemAmethyst,
+    description: "Enhances intuition, offers spiritual protection, and promotes tranquility. Ideal for seekers of wisdom.",
+    keywords: ["Intuition", "Protection", "Tranquility", "Wisdom"],
+    chakra: "Third Eye",
+    element: "Air",
+  },
+  {
+    name: "Golden Citrine",
+    image: gemCitrine,
+    description: "Attracts abundance, joy, and positive energy. A stone of manifestation and personal will.",
+    keywords: ["Abundance", "Joy", "Manifestation", "Success"],
+    chakra: "Solar Plexus",
+    element: "Fire",
+  },
+  {
+    name: "Oceanic Aquamarine",
+    image: gemAquamarine,
+    description: "Soothes fears, clarifies perception, and encourages truthful communication. Connects to the calming sea.",
+    keywords: ["Courage", "Communication", "Clarity", "Calm"],
+    chakra: "Throat",
+    element: "Water",
+  },
+  {
+    name: "Fiery Garnet",
+    image: gemGarnet,
+    description: "A stone of passion, energy, and commitment. Revitalizes feelings and enhances vitality.",
+    keywords: ["Passion", "Energy", "Vitality", "Love"],
+    chakra: "Root",
+    element: "Fire",
+  },
+  {
+    name: "Mystic Moonstone",
+    image: gemMoonstone,
+    description: "Embodies new beginnings, intuition, and feminine energy. Connects with the cycles of the moon.",
+    keywords: ["New Beginnings", "Intuition", "Balance", "Divine Feminine"],
+    chakra: "Crown",
+    element: "Water",
+  },
+  {
+    name: "Verdant Emerald",
+    image: gemEmerald,
+    description: "Symbolizes love, rebirth, and wisdom. Promotes harmony and balance in relationships.",
+    keywords: ["Love", "Rebirth", "Harmony", "Growth"],
+    chakra: "Heart",
+    element: "Earth",
+  },
+  {
+    name: "Solar Pyrite",
+    image: gemPyrite,
+    description: "A powerful protection stone, shielding from negativity and promoting confidence. Attracts wealth.",
+    keywords: ["Protection", "Confidence", "Wealth", "Willpower"],
+    chakra: "Solar Plexus",
+    element: "Earth",
+  },
 ];
 
 export function findGemstone(name: string, day: number, month: number): Gemstone {

@@ -1,8 +1,6 @@
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { findGemstone, parseBirthdate, validateBirthdate, formatBirthdateInput, type Gemstone } from "@/lib/gemstones";
 import GemstoneResult from "@/components/GemstoneResult";
-
-const GEMINI_API_KEY = "AIzaSyAx_gp8sPy5lxShYDWqjGVS8N7U72FDMjQ";
 
 const Index = () => {
   const [name, setName] = useState("");
@@ -10,41 +8,12 @@ const Index = () => {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Gemstone | null>(null);
-  const [story, setStory] = useState<string | null>(null);
-  const [storyLoading, setStoryLoading] = useState(false);
-  const [storyError, setStoryError] = useState<string | null>(null);
-
-  const fetchStory = useCallback(async (userName: string, userBirthdate: string, gemName: string, keywords: string) => {
-    setStoryLoading(true);
-    setStoryError(null);
-    try {
-      const prompt = `You are a mystical gemstone oracle. A person named "${userName}", born on ${userBirthdate}, has been matched with the "${gemName}" gemstone. Its key attributes are: ${keywords}. Write a short, enchanting, and personalized narrative (around 3-4 sentences) about their unique connection to this stone and what it brings to their life's journey. Make it feel magical and personal. Do not use markdown formatting.`;
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
-        }
-      );
-      if (!res.ok) throw new Error(`API error: ${res.status}`);
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (text) setStory(text);
-      else throw new Error("Unexpected response format");
-    } catch (err: any) {
-      setStoryError(`✨ Oh, cosmic interference! We couldn't conjure your story right now. (${err.message})`);
-    } finally {
-      setStoryLoading(false);
-    }
-  }, []);
+  const [submittedName, setSubmittedName] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setResult(null);
-    setStory(null);
-    setStoryError(null);
 
     if (!name.trim() || !birthdate.trim()) {
       setError("Please fill in all fields.");
@@ -60,14 +29,12 @@ const Index = () => {
     setLoading(true);
     const parsed = parseBirthdate(birthdate)!;
 
-    // Simulate the 1s delay from the original
-    await new Promise((r) => setTimeout(r, 1000));
+    await new Promise((r) => setTimeout(r, 1200));
 
     const gem = findGemstone(name.trim(), parsed.day, parsed.month);
+    setSubmittedName(name.trim());
     setResult(gem);
     setLoading(false);
-
-    fetchStory(name.trim(), birthdate, gem.name, gem.keywords);
   };
 
   const handleBirthdateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -138,14 +105,7 @@ const Index = () => {
           </div>
         )}
 
-        {result && (
-          <GemstoneResult
-            gemstone={result}
-            story={story}
-            storyLoading={storyLoading}
-            storyError={storyError}
-          />
-        )}
+        {result && <GemstoneResult gemstone={result} name={submittedName} />}
       </div>
     </div>
   );
