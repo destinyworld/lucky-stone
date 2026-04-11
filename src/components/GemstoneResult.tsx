@@ -44,7 +44,7 @@ const GemstoneResult = ({ gemstone, name }: GemstoneResultProps) => {
 
           {/* Keywords */}
           <div className="flex flex-wrap gap-2">
-            {gemstone.keywords.map((kw) => (
+            {(Array.isArray(gemstone.keywords) ? gemstone.keywords : []).map((kw) => (
               <span
                 key={kw}
                 className="px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-gold border border-primary/20"
