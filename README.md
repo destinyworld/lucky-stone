@@ -1,4 +1,3 @@
-README.md
 This project is a modern web application built with the Vite + React + TypeScript stack, featuring high-quality UI components powered by shadcn/ui. The application is designed to help users discover their "Lucky Stone" or ideal gemstones based on specific inputs.
 
 ✨ Features
